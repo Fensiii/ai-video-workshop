@@ -70,6 +70,10 @@ description: 复刻/制作“资产历史走势”类数据动画视频（如纳
 - 提交到新分支（不要直接推 main），不擅自开 PR。
 
 ## 7. 复用到新资产的步骤
+多资产/新资产优先用 `works/2026-10-31_xrp-doge-2014-2026/src/`（已参数化）：文案和事件只改 `assets.py`，
+`ASSET=xrp|doge` 切换；里程碑可在 `assets.py` 里钉住时刻（作为时间映射锚点，避免和相邻事件挤在一起）；
+片尾全景镜头 `overview_cam()` 自动把全历史最高/最低收盘拟合进 478–935 px 的带子里，总结文字放顶部。
+以下是旧（比特币版）流程：
 1. 换 `load_prices()` 数据源与 `PRICE/DATES`。
 2. 重写 `EVENTS_RAW`（时刻、日期、类别、标题、数值、描述、标签）、`ERAS`、`MILESTONES`、
    `SHAKE` / `BLACK_SWANS` / `BRACKETS`。

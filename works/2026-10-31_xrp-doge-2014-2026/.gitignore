@@ -1,0 +1,7 @@
+# working folders created by src/setup.sh (data, fonts, samples, renders) stay out of git
+data/
+fonts/
+samples/
+lib/
+work/
+out/

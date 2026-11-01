@@ -16,6 +16,7 @@ description: 本仓库历次视频项目的经验总结与可复用代码索引�
 | 歌曲混剪 MV | `works/2026-10-17_song-mv-duanfa/`（原分支 `claude/song-music-video`） | 16:9 混剪 + 卡拉 OK 式歌词 | ffmpeg + ASS/LRC 字幕 |
 | 比特币 2010–2026 | `works/2026-10-17_bitcoin-2010-2026/`（成片 + `src/`） | 3分14秒复刻、只要音效 | skia-python + numpy 音效 |
 | XRP + 狗狗币 2014–2026 | `works/2026-10-31_xrp-doge-2014-2026/`（成片 + `src/`） | 3分26秒、两幕 + 史诗配乐 | skia-python + 管弦采样作曲（MusyngKite） |
+| XRP / 狗狗币 英文 YouTube 版 | `works/2026-11-01_xrp-2014-2026-en/`、`works/2026-11-01_dogecoin-2014-2026-en/` | 各 2分02秒、英文、单独成片 | 同上 + FluidR3 采样 + YouTube 缩略图/文案 |
 | 视频 skills 库 | `claude/add-video-toolkit-skills` / `.claude/` | 130 个 skills（Remotion、HyperFrames、配音、自媒体等） | 见该分支 `CLAUDE.md` |
 
 比特币这类“资产历史走势复刻”有单独的详细 skill：`data-history-video`。
@@ -124,6 +125,21 @@ description: 本仓库历次视频项目的经验总结与可复用代码索引�
   曲线下跌期会顶进左上角 HUD，给年份/价格加深色径向衬底。Coin Metrics 的 XRP 市值按总量算（偏大），不要引用。
 - skia-python 144 起 Chromium 的 libEGL.so 不再导出它要的 3 个符号：用 `egl_stub.c` 编一个假 libEGL.so.1（CPU 光栅化用不到）。
 
+### 7. 英文 YouTube 版（XRP、狗狗币各一支）
+- 用户要“发 YouTube、改英文、分开做”：每个资产一支独立视频（片头标题卡 → 走势 → 全景总结 → 数据来源 → 淡出黑场），
+  不再要双资产片头片尾。英文比中文占字多，节奏放慢到每事件约 4 秒（2 分钟一支）。
+- **配色按西方习惯改成绿涨红跌**（中文版是红涨绿跌）：光柱、曲线、事件类别、HUD 数值、背景情绪色都要一起翻。
+- 英文字体：Cinzel（大标题、章节名、总结倍数，数字是等高的）、Playfair Display（卡片标题、金句；它的数字是旧式数字、
+  也没有 ▲▼，不要用来排倍数和箭头）、Inter（数字和 UI，▲▼≈×→ 都有）。卡片标题和说明行用 `fit_font()` 自动缩字。
+- 日期写 “Dec 22, 2020”，类别写 CRASH / LAWSUIT / PEAK 等（`CAT_EN`）；年月显示 “DEC 23”。
+- 母带按 YouTube：−14 LUFS、真峰值 ≤ −1 dBTP；限幅阈值要比目标真峰值再低约 1 dB（样点峰值和真峰值差 0.5–1 dB）。
+- 授权：MusyngKite 采样是 CC BY-SA 3.0，FluidR3_GM 是 CC BY 3.0 → 上传用 FluidR3 并在简介里署名；
+  Coin Metrics 社区数据是 CC BY-NC 4.0（非商业），频道若开通收益要提醒用户。FluidR3 的 violin 起音慢（约 260 ms），
+  快速跑动改用 synth_strings_1 + 拨弦叠加。
+- 交付 YouTube 包：`thumbnail.py` 出 1280×720 缩略图（大字标题 + 价格区间 + 倍数胶囊，背景是去掉 HUD 的走势图）；
+  `youtube.md` 写标题候选、简介、章节、标签、署名。章节第一个必须是 0:00、至少 3 段、每段 ≥ 10 秒，太短的时代要合并。
+- skia 小坑：`skia.Surface(numpy数组)` 时数组要一直保持引用，否则写入已释放内存会段错误；`canvas.scale()` 不接受锚点参数。
+
 ## 五、用户偏好（已确认过的）
 
 - 回复用中文；视频默认 16:9 1080p。
@@ -131,6 +147,7 @@ description: 本仓库历次视频项目的经验总结与可复用代码索引�
 - 重大波动必须有镜头晃动；关键信息必须推近放大并在画面上标点（锁定框、数值、箭头）。
 - 要求“只要音效不要配音”时，不加人声、不加音乐。
 - 要求“配 epic music”时：可以用采样合成管弦配乐，重音对齐画面事件；保留少量无音高 UI 音效；配乐另存一份音频文件。
+- 发 YouTube 的英文版：16:9、每个币单独一支、全英文、绿涨红跌、−14 LUFS，附缩略图和上传文案。
 - 数字要和真实数据一致；不确定的事实不编，写得保守并告知。
 - 每次做完要提交推送；文件别超 GitHub 100MB。
 

@@ -7,6 +7,7 @@
 |---|---|---|---|---|
 | `2026-10-17_bitcoin-2010-2026/` | `bitcoin_2010-2026_16x9.mp4` | 3:14 | 1920×1080 30fps | 比特币 2010–2026 走势，一比一复刻 `references/data-history/nasdaq-55y.mp4`；只有合成音效；含镜头晃动、推近和图上标注。生成脚本在 `src/`，经验见 skill `data-history-video` |
 | `2026-10-17_song-mv-duanfa/` | `duanfa-girl-mv_16x9.mp4` | 1:10 | 1920×1080 | 《幻昼》×《短发女孩》×《take me hand》混剪，带歌词字幕；`lyrics.ass` / `lyrics.lrc` 为歌词时间轴 |
+| `2026-12-26_harpoon-fisher-trailer/` | `harpoon-fisher-trailer-{en,de,zh}.mp4` | 0:37 | 1920×1080 60fps | 《鱼叉渔夫》游戏预告片，英/德/中三版；画面全部由 Playwright 按虚拟时钟逐帧拍真实游戏，音效取自游戏，配乐是游戏自带的“小岛”曲；字幕已烧录并附 SRT。已放在 cycrabs.com 的游戏页。生成脚本在 `src/`（文案改 `story.js`，镜头改 `scenes.js`；依赖 `cycrabs-games` 和 `cycrabs-website` 两个仓库的本地副本） |
 
 ## 不在库里的旧作品
 

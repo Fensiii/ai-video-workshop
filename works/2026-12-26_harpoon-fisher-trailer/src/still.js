@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),rig=require('./rig.js'),SC=require('./scenes.js');const only=process.argv[2]?.split(',');
+(async()=>{const b=await chromium.launch(),J=SC.filter(s=>!only||only.includes(s.name));const w=async()=>{while(J.length){const s=J.shift();const n=Math.round(s.dur*60);try{console.log(s.name,JSON.stringify(await rig(b,s,{shots:[10,n>>1,n-4],out:__dirname+'/st/s',log:x=>console.log(s.name,x.slice(0,200))})))}catch(e){console.log(s.name,'FAIL',e.message.slice(0,300))}}};await Promise.all([w(),w(),w(),w()]);await b.close()})()

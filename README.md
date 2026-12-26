@@ -1,11 +1,12 @@
-# my-first-pr
+# ai-video-workshop
 
-我的第一个练习仓库，用来学习 GitHub 的 Pull Request 流程。
+用 Claude Code 做视频的工作区。
 
-## PR 流程
+| 位置 | 内容 |
+|---|---|
+| [`works/`](works/README.md) | 做完交付的成片，每个作品一个目录，附缩略图、字幕和生成脚本 |
+| [`references/`](references/README.md) | 参考素材，按类型归档，附各种风格的要点 |
+| `.claude/skills/` | 历次项目的经验和可复用的做法 |
+| `CLAUDE.md` | 存档规则 |
 
-1. 从 `main` 新建一个分支：`git switch -c <分支名>`
-2. 修改文件后提交：`git add .`，然后 `git commit -m "说明"`
-3. 推送分支：`git push -u origin <分支名>`
-4. 创建 PR：`gh pr create`
-5. 检查无误后合并：`gh pr merge`
+早期的几个项目还在各自的分支里，没有合进来，索引见 `.claude/skills/video-project-playbook/`。

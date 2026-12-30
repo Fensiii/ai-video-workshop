@@ -1,0 +1,2 @@
+conf.tune=0;conf.film=false;if(typeof intro13!=='undefined'&&intro13)endIntro13(); sea_v({seed:77,day:300,score:1480,know:KNOW_v}); { const I=nearest_v(islands); const a=Math.atan2(boat.y-I.y,boat.x-I.x); Object.assign(boat,{x:I.x+I.r+190,y:I.y+260,vx:0,vy:0}); seenAt=null; loadSea(true); } each(t=>{ if(!HAND8.busy()&&t>.1&&Math.abs(t%1.6-.2)<.02) sail_v(boat.x+500,boat.y-260); }); each(()=>{slip9=null;});
+each(()=>{cam.to=1.2; if(PLAY8.t<.5) cam.z=1.2;});
